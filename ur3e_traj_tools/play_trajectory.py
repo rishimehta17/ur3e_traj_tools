@@ -100,7 +100,9 @@ def main():
     # 2. Where is the arm now, and what does this robot call its joints?
     state = current_state(node)
     if state is None:
-        return stop('No /joint_states with the 6 UR arm joints: is the robot (or simulation) running?')
+        return stop('No /joint_states with the 6 UR arm joints: is the robot (or simulation) running? '
+                    'If you just restarted Gazebo, the old one may still be closing: '
+                    'stop the simulation, wait a minute and try again.')
     names, now = state
     try:
         controller = find_controller(node, controller)
