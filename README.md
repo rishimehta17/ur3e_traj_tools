@@ -49,7 +49,7 @@ cd ~/your_ws
 ros2 launch ur3e_traj_tools preview.launch.py csv:=src/ur3e_traj_tools/examples/infinity.csv
 ```
 
-and, with your simulation running, play it in Gazebo (see step 4 below):
+and, (OPTIONAL) with your simulation running, play it in Gazebo (see step 4 below):
 
 ```bash
 ros2 run ur3e_traj_tools play_trajectory --ros-args -p use_sim_time:=true -p file:=src/ur3e_traj_tools/examples/infinity.csv
