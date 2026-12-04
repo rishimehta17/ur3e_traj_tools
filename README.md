@@ -28,7 +28,7 @@ Clone this repository into the `src/` folder of your ROS 2 workspace, next to yo
 
 ```bash
 cd ~/your_ws/src
-git clone <this repository's URL> ur3e_traj_tools
+git clone https://github.com/rishimehta17/ur3e_traj_tools.git
 cd ~/your_ws
 colcon build --symlink-install
 source install/setup.bash
