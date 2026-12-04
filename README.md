@@ -140,17 +140,7 @@ Nothing is sent to any robot. Options: `speed:=0.5`, `loop:=false`.
 
 ## 4. Play it in your Gazebo (optional)
 
-Start your simulation again (your own code not running).
-
-**Wait until the old Gazebo has fully closed first**: after Ctrl+C it can keep running in the
-background for 1-2 minutes. If you start the simulation again too early, the new one connects to
-the old one and `play_trajectory` reports `No /joint_states with the 6 UR arm joints`. Check with:
-
-```bash
-pgrep -a "ign gazebo"      # must print nothing (Gazebo Sim on Jazzy: pgrep -a "gz sim")
-```
-
-Then:
+Start your simulation again (your own code not running), then:
 
 ```bash
 ros2 run ur3e_traj_tools play_trajectory --ros-args -p use_sim_time:=true -p file:=yourname.csv
