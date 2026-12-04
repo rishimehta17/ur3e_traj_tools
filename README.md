@@ -161,26 +161,6 @@ Then it moves slowly to the first row and plays the whole file. This is exactly 
 on the real robot. If your simulation has several trajectory controllers, choose one with
 `-p controller:=/joint_trajectory_controller/follow_joint_trajectory`.
 
-## 5. Submit
-
-Submit `yourname.csv` (and keep `my_bag/` in case it is asked for).
-
----
-
-## Lab: playing a student's CSV
-
-Build this package in the lab workspace. First in Gazebo:
-
-```bash
-ros2 run ur3e_traj_tools play_trajectory --ros-args -p use_sim_time:=true -p file:=yourname.csv
-```
-
-Then on the real UR3e, after the UR driver and the pendant program are running, at reduced speed:
-
-```bash
-ros2 run ur3e_traj_tools play_trajectory --ros-args -p file:=yourname.csv -p speed:=0.5
-```
-
 | Parameter | Default | Meaning |
 |---|---|---|
 | `file` | `trajectory.csv` | CSV to play |
@@ -191,9 +171,9 @@ ros2 run ur3e_traj_tools play_trajectory --ros-args -p file:=yourname.csv -p spe
 | `controller` | found automatically | The FollowJointTrajectory action to use |
 | `confirm` | `true` | Wait for Enter before moving |
 
-The usual safety rules apply: a hand near the emergency stop, a low speed slider on the pendant, a
-clear workspace. A recording often begins at Gazebo's start pose (arm pointing straight up): the
-robot first moves there, slowly.
+## 5. Submit
+
+Submit `yourname.csv` (and keep `my_bag/` in case it is asked for).
 
 ## What is not recorded
 
