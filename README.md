@@ -5,11 +5,16 @@ motion in your own Gazebo simulation with `ros2 bag`, turn it into a CSV file, c
 the CSV. In the lab, that CSV is played in Gazebo first, then on the real UR3e.
 
 ```
-YOU (your own ROS 2 setup)                                    LAB
+YOU (your own ROS 2 setup)
+
 your code + Gazebo --ros2 bag record--> my_bag/
+
 my_bag/ --bag_to_csv--> yourname.csv (+ safety checks)
+
 yourname.csv --preview--> RViz (look at it)
+
 yourname.csv --play_trajectory--> your Gazebo (optional)
+
                                   submit yourname.csv ------> play_trajectory: Gazebo, then the real UR3e
 ```
 
