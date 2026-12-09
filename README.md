@@ -165,6 +165,32 @@ on the real robot. If your simulation has several trajectory controllers, choose
 
 Submit `yourname.csv` (and keep `my_bag/` in case it is asked for).
 
+## 6. In the lab: running your CSV in the lab's Docker
+
+The lab PCs use the course's Docker setup
+([enpm662_mrc](https://github.com/rishimehta17/enpm662_mrc), which already contains this package).
+Your CSV is copied into its `src/student_csv/` folder. `src/` is shared with the container, so the
+file is visible inside it right away, even while the container is running. No rebuild is needed.
+
+| On the lab PC | In the container |
+|---|---|
+| `~/rosPackages/ENPM662_mrc/src/student_csv/yourname.csv` | `~/enpm662_ws/src/student_csv/yourname.csv` |
+
+```bash
+cp yourname.csv ~/rosPackages/ENPM662_mrc/src/student_csv/        # on the lab PC
+ls ~/enpm662_ws/src/student_csv/                                   # in the container: check it is there
+```
+
+It is played in the lab's Gazebo first, then on the real UR3e:
+
+```bash
+cd ~/enpm662_ws
+ros2 run ur3e_traj_tools play_trajectory --ros-args -p use_sim_time:=true -p file:=src/student_csv/yourname.csv   # Gazebo
+ros2 run ur3e_traj_tools play_trajectory --ros-args -p file:=src/student_csv/yourname.csv -p speed:=0.5 -p min_tool_z:=0.12   # real robot
+```
+
+The full lab steps are in Part 4 of the enpm662_mrc README.
+
 ## What is not recorded
 
 - **Grippers and other outputs** (vacuum, laser, `io_0`): only the 6 arm joints.
