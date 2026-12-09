@@ -181,12 +181,20 @@ cp yourname.csv ~/rosPackages/ENPM662_mrc/src/student_csv/        # on the lab P
 ls ~/enpm662_ws/src/student_csv/                                   # in the container: check it is there
 ```
 
-It is played in the lab's Gazebo first, then on the real UR3e:
+It is checked in this order, from `~/enpm662_ws` in the container:
 
 ```bash
 cd ~/enpm662_ws
-ros2 run ur3e_traj_tools play_trajectory --ros-args -p use_sim_time:=true -p file:=src/student_csv/yourname.csv   # Gazebo
-ros2 run ur3e_traj_tools play_trajectory --ros-args -p file:=src/student_csv/yourname.csv -p speed:=0.5 -p min_tool_z:=0.12   # real robot
+
+# 1. RViz: look at the motion (no Gazebo running)
+ros2 launch ur3e_traj_tools preview.launch.py csv:=src/student_csv/yourname.csv
+
+# 2. Gazebo: play it in the lab's world
+ros2 launch enpm662_gazebo enpm662_ur3e_cubes.launch.py                                            # pane 1
+ros2 run ur3e_traj_tools play_trajectory --ros-args -p use_sim_time:=true -p file:=src/student_csv/yourname.csv   # pane 2
+
+# 3. Real UR3e (after the UR driver and the pendant program are running)
+ros2 run ur3e_traj_tools play_trajectory --ros-args -p file:=src/student_csv/yourname.csv -p speed:=0.5 -p min_tool_z:=0.12
 ```
 
 The full lab steps are in Part 4 of the enpm662_mrc README.
